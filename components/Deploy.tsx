@@ -1,0 +1,86 @@
+import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
+import CopyToClipboard from "react-copy-to-clipboard";
+const shellCode = `docker run -d --restart=always \\
+-p 3000:3000 \\
+--name vocechat-server \\
+privoce/vocechat-server:latest`;
+import YouTube from 'react-youtube';
+const Deploy = () => {
+  const [copied, setCopied] = useState(false);
+  const handleCopy = () => {
+    setCopied(true);
+    setTimeout(() => {
+      setCopied(false);
+    }, 2000);
+  };
+  return (
+    <section className="flex flex-col items-center py-[96px] bg-gray-800 text-white text-center">
+      <h3 className="font-semibold text-4xl tracking-tight text-gray-25 ">
+        Deploy our free-trial version through docker:
+      </h3>
+      <p className="text-gray-300 text-xl mt-5">
+        For other ways of installation, check out our{" "}
+        <a
+          className="text-primary-500"
+          href=""
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          documentation
+        </a>
+        .
+      </p>
+      <code className="flex w-fit font-mono text-md bg-gray-900 sm:px-8 md:px-10 py-5 rounded-xl whitespace-pre mt-16 mb-10 sm:w-[90%] md:w-fit overflow-x-auto overflow-y-hidden text-left">
+        {shellCode}
+      </code>
+      <div className="flex gap-2">
+        <CopyToClipboard text={shellCode} onCopy={handleCopy}>
+          <button className="btn-primary-large flex gap-3 items-center">
+            <Image
+              width={24}
+              height={24}
+              className="w-6 h-6"
+              src={"/img/icon.copy.svg"}
+              alt="Copy Icon"
+            ></Image>
+            {copied ? `Copied!` : `Copy Code`}
+          </button>
+        </CopyToClipboard>
+      </div>
+
+      <span className="my-16 text-gray-25 text-md">
+        After starting the server, visit http://localhost:5000/ to use the app.
+      </span>
+      <div className="flex flex-col items-center">
+        <h4 className="font-semibold text-4xl text-gray-25 ">Still having a problem?</h4>
+        <span className="mt-3">We would like to have a 25min chat with you to help you out!</span>
+        <div className="my-8">
+          {/* video embed */}
+
+          <YouTube videoId="RzmwpFWY-kI" />
+        </div>
+        <div className="flex gap-2">
+          <a
+            href=""
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary"
+          >
+            Book a Meeting
+          </a>
+          <a
+            href="t"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary bg-white text-gray-700 hover:bg-gray-25/80"
+          >
+            View Doc
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Deploy;

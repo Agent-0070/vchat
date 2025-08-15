@@ -1,0 +1,14 @@
+[
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.privoce.vocechatclient",
+            "sha256_cert_fingerprints": [
+                "41:7E:C8:36:35:B9:DC:5D:63:C2:65:B9:9C:CB:8D:5A:B6:6E:72:9E:FA:E3:66:70:55:C6:61:A1:0E:32:ED:05"
+            ]
+        }
+    }
+]
